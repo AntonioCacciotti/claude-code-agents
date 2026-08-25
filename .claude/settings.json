@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SubagentStop": [
+      {
+        "matcher": "backend-developer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "(timeout 0.25 speaker-test -t sine -f 600 -l 1 >/dev/null 2>&1; sleep 0.1; timeout 0.25 speaker-test -t sine -f 600 -l 1 >/dev/null 2>&1) & disown; true",
+            "statusMessage": "backend-developer finished"
+          }
+        ]
+      },
+      {
+        "matcher": "frontend-developer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "timeout 0.3 speaker-test -t sine -f 1200 -l 1 >/dev/null 2>&1 & disown; true",
+            "statusMessage": "frontend-developer finished"
+          }
+        ]
+      }
+    ]
+  }
+}
